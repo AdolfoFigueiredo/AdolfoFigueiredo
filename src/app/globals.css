@@ -1,67 +1,52 @@
-/* =========================================================
-   Design tokens — "Warm Neutral"
-   Editorial, luz primeiro. Cor como recurso escasso.
-   ========================================================= */
+/* ============================================================
+   V3 — design tokens
+   Coluna estreita, bordas finas, acento único e tons de papel.
+   ============================================================ */
 
-:root,
-[data-theme="dark"] {
-  /* Superfícies — neutro escuro */
-  --bg: #141414;
-  --surface: #1c1c1c;
-  --surface-muted: #212121;
-
-  /* Bordas */
-  --border: #2e2e2e;
-  --border-strong: #454545;
-
-  /* Texto */
-  --text: #f2f0ed;
-  --text-secondary: #a8a29a;
-  --text-tertiary: #7a746c;
-
-  /* Único acento com significado */
-  --accent: #e8a33d;
-  --accent-hover: #f2b556;
-  --accent-contrast: #141414;
-  --accent-soft: #2a2116;
-
-  /* Estados */
-  --success: #7fa87f;
-  --error: #d08484;
-
-  --selection-bg: #3d3527;
-
-  color-scheme: dark;
-}
-
-[data-theme="light"] {
-  --bg: #fcfbf9;
+:root {
+  --bg: #f9f8f5;
   --surface: #ffffff;
-  --surface-muted: #f3f1ed;
+  --surface-muted: #f1efe9;
+  --fg: #1c1b19;
+  --muted: #625e57;
+  --faint: #8b857c;
+  --line: #e2dfd8;
+  --line-strong: #cfcac1;
+  --accent: #2f49d8;
+  --accent-hover: #2038bd;
+  --accent-soft: #e9ebfd;
+  --tint-sand: #efeae0;
+  --tint-sage: #e3eadf;
+  --tint-sky: #e2e8f0;
+  --tint-blush: #f1e5df;
 
-  --border: #e6e2dc;
-  --border-strong: #cfc9c0;
-
-  --text: #17140f;
-  --text-secondary: #57534c;
-  --text-tertiary: #8b847a;
-
-  --accent: #a86a12;
-  --accent-hover: #8f5a0d;
-  --accent-contrast: #ffffff;
-  --accent-soft: #fbf0dd;
-
-  --success: #4a7c59;
-  --error: #a14343;
-
-  --selection-bg: #f5e6cc;
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-newsreader), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-signature: var(--font-ms-madi), "Brush Script MT", cursive;
 
   color-scheme: light;
 }
 
-/* =========================================================
-   Reset base
-   ========================================================= */
+[data-theme="dark"] {
+  --bg: #131312;
+  --surface: #1b1b1a;
+  --surface-muted: #1a1a19;
+  --fg: #f2f0eb;
+  --muted: #a8a49c;
+  --faint: #7e7a73;
+  --line: #2e2d2a;
+  --line-strong: #45433e;
+  --accent: #8a9cff;
+  --accent-hover: #a8b5ff;
+  --accent-soft: #1e2340;
+  --tint-sand: #201e1a;
+  --tint-sage: #1a1f1b;
+  --tint-sky: #1a1d24;
+  --tint-blush: #241c1a;
+
+  color-scheme: dark;
+}
 
 *,
 *::before,
@@ -76,36 +61,43 @@ html {
 
 body {
   margin: 0;
+  min-height: 100vh;
   background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  font-size: 1rem;
-  line-height: 1.7;
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  transition: background-color 200ms ease, color 200ms ease;
+  text-rendering: optimizeLegibility;
 }
 
-::selection {
-  background: var(--selection-bg);
-  color: var(--text);
+main {
+  min-height: 55vh;
+}
+
+main:focus {
+  outline: none;
 }
 
 h1,
 h2,
 h3,
-h4 {
-  font-family: var(--font-display), Georgia, serif;
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
+h4,
+p,
+dl,
+dd,
+figure,
+blockquote,
+pre,
+ol,
+ul {
   margin: 0;
-  text-wrap: balance;
 }
 
-p {
-  margin: 0;
-  text-wrap: pretty;
+ol,
+ul {
+  padding: 0;
+  list-style: none;
 }
 
 a {
@@ -113,93 +105,274 @@ a {
   text-decoration: none;
 }
 
-ul,
-ol {
-  margin: 0;
-  padding: 0;
-}
-
 button {
   font: inherit;
   color: inherit;
-  background: none;
-  border: none;
-  cursor: pointer;
 }
 
-code,
-pre {
-  font-family: var(--font-mono), ui-monospace, "SF Mono", Menlo, monospace;
+img,
+svg {
+  display: block;
+  max-width: 100%;
 }
 
-/* =========================================================
-   Tipografia fluida
-   ========================================================= */
-
-.t-display {
-  font-size: clamp(2.5rem, 6vw, 4.25rem);
-  line-height: 1.05;
+::selection {
+  background: var(--accent-soft);
+  color: var(--fg);
 }
 
-.t-h1 {
-  font-size: clamp(1.9rem, 4vw, 2.75rem);
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
-.t-h2 {
-  font-size: clamp(1.5rem, 3vw, 1.95rem);
-}
-
-.t-h3 {
-  font-size: 1.2rem;
-}
-
-.t-body {
-  font-size: 1rem;
-  line-height: 1.7;
-  color: var(--text-secondary);
-}
-
-.t-label {
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-tertiary);
-  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-}
-
-/* =========================================================
-   Layout
-   ========================================================= */
+/* ---------- layout ---------- */
 
 .container {
   width: 100%;
-  max-width: 1100px;
+  max-width: 860px;
   margin-inline: auto;
-  padding-inline: 24px;
+  padding-inline: 20px;
 }
 
-.container--prose {
-  max-width: 68ch;
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 32px;
+  }
 }
 
 .section {
-  padding-block: clamp(64px, 10vw, 120px);
-  border-top: 1px solid var(--border);
+  padding-block: 64px 8px;
 }
 
-.section--flush {
-  border-top: none;
+.section--tight {
+  padding-top: 48px;
 }
 
-/* =========================================================
-   Reveal no scroll
-   ========================================================= */
+.section--muted {
+  border-top: 1px solid var(--line);
+  background: var(--surface-muted);
+  padding-bottom: 64px;
+}
+
+.section--muted .container {
+  padding-top: 64px;
+}
+
+.page-head {
+  padding-top: 56px;
+  padding-bottom: 24px;
+}
+
+@media (min-width: 640px) {
+  .section {
+    padding-block: 88px 12px;
+  }
+
+  .section--tight {
+    padding-top: 64px;
+  }
+
+  .page-head {
+    padding-top: 80px;
+  }
+}
+
+/* ---------- tipografia ---------- */
+
+.t-label,
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.eyebrow__mark {
+  color: var(--accent);
+}
+
+.t-display,
+.t-h1 {
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.t-h2 {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.t-h3 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+}
+
+.t-body {
+  color: var(--muted);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.section__lead {
+  max-width: 60ch;
+  margin-top: 14px;
+}
+
+/* ---------- links e botões ---------- */
+
+.link {
+  color: var(--fg);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.link:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.link-arrow span,
+.link-arrow svg {
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.link-arrow:hover span,
+.link-arrow:hover svg {
+  transform: translate(3px, -3px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn--primary {
+  background: var(--fg);
+  border-color: var(--fg);
+  color: var(--bg);
+}
+
+.btn--primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn--ghost {
+  background: transparent;
+}
+
+/* ---------- pequenos blocos ---------- */
+
+.badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.bullets {
+  display: grid;
+  gap: 8px;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.bullets li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.bullets li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.65em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------- acessibilidade / movimento ---------- */
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--fg);
+  color: var(--bg);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
 
 .reveal {
   opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 500ms ease, transform 500ms ease;
+  transform: translateY(10px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: var(--delay, 0ms);
 }
 
 .reveal.is-visible {
@@ -212,7 +385,8 @@ pre {
     scroll-behavior: auto;
   }
 
-  .reveal {
+  .reveal,
+  .reveal.is-visible {
     opacity: 1;
     transform: none;
     transition: none;
@@ -224,14 +398,4 @@ pre {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/* =========================================================
-   Foco visível
-   ========================================================= */
-
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 2px;
 }

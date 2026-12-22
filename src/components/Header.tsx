@@ -6,10 +6,10 @@ import { useEffect, useState } from "react";
 import { site } from "@content/site";
 
 const NAV = [
+  { href: "/", label: "Início" },
+  { href: "/trabalho", label: "Trabalho" },
+  { href: "/blog", label: "Escrita" },
   { href: "/sobre", label: "Sobre" },
-  { href: "/experiencia", label: "Experiência" },
-  { href: "/projetos", label: "Projetos" },
-  { href: "/blog", label: "Blog" },
 ];
 
 export default function Header() {
@@ -21,8 +21,9 @@ export default function Header() {
   return (
     <header className="header">
       <div className="container header__inner">
-        <Link href="/" className="header__logo" aria-label={`${site.name} — início`}>
-          {site.logo}
+        <Link href="/" className="wordmark" aria-label={`${site.name} — início`}>
+          <span className="wordmark__script">Adolfo</span>
+          <span className="wordmark__suffix">Figueiredo</span>
         </Link>
 
         <nav className="header__nav" aria-label="Principal">
@@ -31,6 +32,7 @@ export default function Header() {
               key={item.href}
               href={item.href}
               className={`header__link${pathname === item.href ? " is-active" : ""}`}
+              aria-current={pathname === item.href ? "page" : undefined}
             >
               {item.label}
             </Link>
@@ -38,38 +40,25 @@ export default function Header() {
         </nav>
 
         <div className="header__actions">
-          <a
-            href={`mailto:${site.email}`}
-            className="header__cta"
-            aria-label={`Contactar por email — ${site.email}`}
-          >
-            Contacto
+          <a href={`mailto:${site.email}`} className="header__hi">
+            Diz olá <span aria-hidden="true">↗</span>
           </a>
           <ThemeToggle />
-          <a
-            href={site.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="header__github"
-            aria-label="GitHub"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2 1-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.9 1.2 2 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z" />
-            </svg>
-          </a>
           <button
+            type="button"
             className="header__burger"
-            onClick={() => setMenuOpen((v) => !v)}
+            onClick={() => setMenuOpen((value) => !value)}
             aria-expanded={menuOpen}
-            aria-label="Abrir menu"
+            aria-controls="menu-mobile"
+            aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
           >
             <span className={menuOpen ? "burger is-open" : "burger"} />
           </button>
         </div>
       </div>
 
-      {menuOpen && (
-        <nav className="header__mobile" aria-label="Principal (mobile)">
+      {menuOpen ? (
+        <nav className="header__mobile" id="menu-mobile" aria-label="Principal (mobile)">
           <div className="container">
             {NAV.map((item) => (
               <Link key={item.href} href={item.href} className="header__mobile-link">
@@ -77,11 +66,11 @@ export default function Header() {
               </Link>
             ))}
             <a href={`mailto:${site.email}`} className="header__mobile-link">
-              Contacto
+              Diz olá
             </a>
           </div>
         </nav>
-      )}
+      ) : null}
     </header>
   );
 }
@@ -100,22 +89,25 @@ function ThemeToggle() {
     document.documentElement.setAttribute("data-theme", next);
     try {
       localStorage.setItem("theme", next);
-    } catch {}
+    } catch {
+      // armazenamento indisponível — tema mantém-se só nesta sessão
+    }
   };
 
   return (
     <button
+      type="button"
       onClick={toggle}
       className="theme-toggle"
       aria-label={theme === "dark" ? "Mudar para tema claro" : "Mudar para tema escuro"}
     >
       {theme === "dark" ? (
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
           <circle cx="12" cy="12" r="4" />
           <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
         </svg>
       ) : (
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
           <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" />
         </svg>
       )}

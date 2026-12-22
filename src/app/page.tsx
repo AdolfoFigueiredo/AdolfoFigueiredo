@@ -1,61 +1,221 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { site } from "@content/site";
+import {
+  projects,
+  moreWork,
+  type Project,
+  type MoreWork,
+} from "@content/projects";
+import { howIWork } from "@content/skills";
+import { getAllPosts, formatDate } from "@/lib/blog";
+import SectionHead from "@/components/SectionHead";
+import ProjectIcon from "@/components/ProjectIcon";
+import SchemaWindow from "@/components/SchemaWindow";
 
-export default function Home() {
+export default async function Home() {
+  const posts = await getAllPosts();
+
   return (
     <>
-      <section className="hero hero--full">
-        <div className="hero__grid" aria-hidden="true" />
+      <section className="hero">
         <div className="container">
-          <p className="hero__eyebrow reveal">{site.greeting}</p>
-          <h1 className="t-display hero__name reveal">{site.name}</h1>
-          <p className="hero__role reveal">{site.tagline}</p>
-          <p className="hero__intro reveal">{site.intro}</p>
-          <div className="hero__cta reveal">
-            <Link href="#contacto" className="btn btn--primary">
-              Entre em contacto
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path d="M5 12h14M13 5l7 7-7 7" />
-              </svg>
+          <p className="eyebrow reveal">
+            <span className="eyebrow__mark">{"//"}</span> backend · dados · arquitectura
+          </p>
+          <h1 className="t-display hero__title reveal">
+            {site.heroLead} <em>{site.heroAccent}</em>.
+          </h1>
+          <p className="hero__lead reveal" style={{ "--delay": "80ms" } as CSSProperties}>
+            {site.heroIntro} Construí a{" "}
+            <Link href="https://github.com/AdolfoFigueiredo/2AM_Library" target="_blank" rel="noopener noreferrer">
+              2AM
             </Link>
-            <Link href="/experiencia" className="btn btn--ghost">
-              Ver Experiência
+            , a{" "}
+            <Link href="https://zenturyc.com" target="_blank" rel="noopener noreferrer">
+              Zentury
+            </Link>{" "}
+            e a{" "}
+            <Link href="https://github.com/AdolfoFigueiredo/github-activity" target="_blank" rel="noopener noreferrer">
+              GitHub Activity CLI
             </Link>
+            .
+          </p>
+          <div className="hero__rail reveal" aria-hidden="true" style={{ "--delay": "140ms" } as CSSProperties}>
+            <span>domínio</span>
+            <span className="hero__rail-arrow">→</span>
+            <span>modelo</span>
+            <span className="hero__rail-arrow">→</span>
+            <span>api</span>
+            <span className="hero__rail-arrow">→</span>
+            <span>deploy</span>
+          </div>
+          <p className="hero__more reveal" style={{ "--delay": "180ms" } as CSSProperties}>
+            <Link href="/sobre">Mais sobre mim ↗</Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="section section--tight" id="projectos">
+        <div className="container">
+          <SectionHead title="Projectos" href="/trabalho" label="Ver todos" />
+          <div className="product-grid">
+            {projects.map((project, index) => (
+              <ProjectCard key={project.id} project={project} index={index} />
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="section section--muted" id="contacto">
+      <section className="section">
         <div className="container">
-          <header className="section__header">
-            <span className="t-label reveal">Contacto</span>
-            <h2 className="t-h1 reveal">Vamos conversar.</h2>
-            <p className="t-body section__lead reveal">
-              Aberto a oportunidades. O GitHub é o melhor ponto de partida — é onde o
-              código está.
-            </p>
-          </header>
+          <SectionHead title="Mais trabalho" href="/trabalho" label="Tudo" />
+          <ol className="work-list">
+            {moreWork.map((item, index) => (
+              <WorkRow key={item.id} item={item} index={index} />
+            ))}
+          </ol>
+        </div>
+      </section>
 
-          <div className="contact">
-            <a href={`mailto:${site.email}`} className="contact__card reveal">
-              <span className="t-label">Email</span>
-              <span className="contact__value">{site.email}</span>
-            </a>
-            <a href={site.github} target="_blank" rel="noopener noreferrer" className="contact__card reveal">
-              <span className="t-label">GitHub</span>
-              <span className="contact__value">{site.handle}</span>
-            </a>
-            <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="contact__card reveal">
-              <span className="t-label">LinkedIn</span>
-              <span className="contact__value">in/adolfofigueiredo28</span>
-            </a>
-            <div className="contact__card reveal">
-              <span className="t-label">Localização</span>
-              <span className="contact__value">{site.location}</span>
-            </div>
-          </div>
+      <section className="section section--muted">
+        <div className="container">
+          <SectionHead id="como-trabalho" title="Como trabalho" />
+          <dl className="how-list">
+            {howIWork.map((item, index) => (
+              <div className="how-row reveal" key={item.title}>
+                <dt>
+                  <span className="how-row__idx">{String(index + 1).padStart(2, "0")}</span>
+                  {item.title}
+                </dt>
+                <dd>{item.description}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <SectionHead title="Escrita" href="/blog" label="Todos os artigos" />
+          {posts.length === 0 ? (
+            <p className="t-body">Ainda não há artigos publicados.</p>
+          ) : (
+            <ul className="writing-list">
+              {posts.map((post) => (
+                <li className="writing-row" key={post.slug}>
+                  <Link href={`/blog/${post.slug}`} className="writing-row__link">
+                    <span>
+                      <span className="writing-row__title">{post.title}</span>
+                      <span className="writing-row__desc">{post.description}</span>
+                      <span className="writing-row__meta">
+                        <time dateTime={post.date}>{formatDate(post.date)}</time>
+                        <i aria-hidden="true" />
+                        <span>{post.readingTime}</span>
+                      </span>
+                    </span>
+                    <span className="writing-row__arrow" aria-hidden="true">↗</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+
+      <section className="contact-strip">
+        <div className="container">
+          <p className="t-label">Contacto</p>
+          <a className="contact-strip__mail" href={`mailto:${site.email}`}>
+            {site.email} <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </section>
     </>
+  );
+}
+
+function tintStyle(tint: Project["tint"] | MoreWork["tint"]): CSSProperties {
+  return { "--tint": `var(--tint-${tint})` } as CSSProperties;
+}
+
+function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const content = (
+    <>
+      <div className="project-card__text">
+        <div>
+          <div className="project-card__top">
+            <span className="project-card__icon">
+              <ProjectIcon name={project.icon} />
+            </span>
+            <h3 className="project-card__title">{project.title}</h3>
+          </div>
+          <p className="project-card__tagline">{project.tagline}</p>
+        </div>
+        <p className="project-card__meta">
+          <span>{project.category}</span>
+          <span>·</span>
+          <span>{project.context}</span>
+        </p>
+      </div>
+      <SchemaWindow file={project.file} lines={project.snippet} />
+    </>
+  );
+
+  return (
+    <article
+      className="project-card reveal"
+      style={{ ...tintStyle(project.tint), "--delay": `${index * 60}ms` } as CSSProperties}
+    >
+      {project.link ? (
+        <a
+          className="project-card__link"
+          href={project.link}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {content}
+        </a>
+      ) : (
+        <Link className="project-card__link" href="/trabalho">
+          {content}
+        </Link>
+      )}
+      <p className="project-card__desc">{project.description}</p>
+      <div className="badges project-card__badges">
+        {project.stack.slice(0, 4).map((item) => (
+          <span key={item} className="badge">
+            {item}
+          </span>
+        ))}
+      </div>
+    </article>
+  );
+}
+
+function WorkRow({ item, index }: { item: MoreWork; index: number }) {
+  const href = item.link ?? "/trabalho";
+  const external = href.startsWith("http");
+
+  return (
+    <li className="work-row reveal" style={tintStyle(item.tint)}>
+      <a
+        className="work-row__link"
+        href={href}
+        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      >
+        <span className="work-row__num">{String(index + 1).padStart(2, "0")}</span>
+        <span className="work-row__title">{item.title}</span>
+        <span className="work-row__meta">
+          <span>{item.category}</span>
+          <span>{item.context}</span>
+        </span>
+        <span className="work-row__arrow" aria-hidden="true">↗</span>
+      </a>
+      <span className="work-row__preview" aria-hidden="true">
+        <ProjectIcon name={item.icon} />
+        <span>{item.category}</span>
+      </span>
+    </li>
   );
 }
