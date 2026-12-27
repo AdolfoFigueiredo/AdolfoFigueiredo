@@ -3,7 +3,7 @@
 **Backend Developer · Systems Architecture · Database Design**
 Luanda, Angola · [adolfofigueiredo.me](https://adolfofigueiredo.me)
 
-[GitHub](https://github.com/AdolfoFigueiredo) · [LinkedIn](https://www.linkedin.com/in/adolfofigueiredo28/) · [adolfo.figueiredo28@outlook.com](mailto:adolfo.figueiredo28@outlook.com)
+[GitHub](https://github.com/AdolfoFigueiredo) · [LinkedIn](https://www.linkedin.com/in/adolfofigueiredo28/) · [adolfo.figueiredo@outlook.com](mailto:adolfo.figueiredo@outlook.com)
 
 ---
 

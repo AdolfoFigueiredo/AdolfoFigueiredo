@@ -47,7 +47,7 @@ export default function ProjectsPage() {
                 <div className="project__links">
                   {project.link ? (
                     <a href={project.link} target="_blank" rel="noopener noreferrer" className="link-arrow">
-                      Código →
+                      {project.link.includes("github.com") ? "Código →" : "Ver site →"}
                     </a>
                   ) : (
                     <span className="project__soon">Repositório privado</span>

@@ -18,13 +18,27 @@ export interface TimelineEntry {
  */
 export const timeline: TimelineEntry[] = [
   {
+    id: "itel-editorial",
+    kind: "work",
+    period: "Julho de 2025 — Presente",
+    title: "Editor Gráfico e Textual",
+    context: "ITEL Editorial",
+    summary:
+      "Editor gráfico e textual desde julho de 2025. Escrita técnica e escrita editorial partilham a mesma disciplina: clareza antes da forma.",
+    highlights: [
+      "Produção editorial com rigor técnico e visual.",
+      "Aplico o mesmo cuidado editorial ao documentar decisões técnicas.",
+    ],
+    stack: ["Markdown", "Figma", "Google Drive", "Google Docs"],
+  },
+  {
     id: "startup-cto",
     kind: "work",
-    period: "2024 — Presente",
-    title: "Co-founder & Head Of Infraestructure",
+    period: "Início de 2024 — Presente",
+    title: "Co-founder & Head Of Infrastructure",
     context: "Zentury Corporation",
     summary:
-      "Como co-founder & head of infraestructure na Zentury Corporation, venho aplicando os meus conhecimentos para garantir a evolução da nossa startup ",
+      "No início de 2024 tornei-me co-founder da Zentury Corporation, aplicando os meus conhecimentos para garantir a evolução da nossa startup.",
     highlights: [
       "Defini a stack e a arquitectura do produto, com backend e dados no centro.",
       "Construí o núcleo técnico do produto: API, base de dados e deploy.",
@@ -33,33 +47,18 @@ export const timeline: TimelineEntry[] = [
     shared: "https://zenturyc.com",
   },
   {
-    id: "itel-editorial",
-    kind: "work",
-    period: "2025 — presente",
-    title: "Editor Gráfico e Textual",
-    context: "ITEL Editorial",
-    summary:
-      "Editor gráfico e textual desde 2025. Escrita técnica e escrita editorial partilham a mesma disciplina: clareza antes da forma.",
-    highlights: [
-      "Produção editorial com rigor técnico e visual.",
-      "Aplico o mesmo cuidado editorial ao documentar decisões técnicas.",
-    ],
-    stack: ["Markdown", "Figma", "Google Drive", "Google Docs"],
-
-  },
-  {
     id: "itel-formation",
     kind: "education",
-    period: "2023 — 2027",
+    period: "2023 — Presente",
     title: "Técnico em Informática",
     context: "ITEL",
     summary:
-      "Formação técnica em informática, onde obtenho fundamentos sobre este mundo maravilhoso que é a informática, onde pude aprender que informática não é apenas sobre criar sites ou reparar computadores, é um mundo mais abrangente e que faz cada vez mais parte do nosso dia-a-dia.",
+      "Em 2023 iniciei a minha formação em informática no ITEL, onde escrevi o meu primeiro Hello World em Portugol e descobri um mundo muito mais abrangente do que criar sites ou reparar computadores.",
     highlights: [
+      "Primeiro Hello World em Portugol.",
       "Fundamentos de informática, redes e desenvolvimento de software.",
-      "Como nos conectar com as diversas áreas do saber",
-      "Aprender que ser informático não é apenas crimpar cabo, tem muita equação para resolver :(",
+      "Como nos conectar com as diversas áreas do saber.",
     ],
-    stack: ["Redes", "Hardware", "Programação", "Sistemas Operativos", "Desenvolvimento de Software", "Modelação de Dados"],
+    stack: ["Portugol", "Redes", "Hardware", "Programação", "Sistemas Operativos"],
   },
 ];

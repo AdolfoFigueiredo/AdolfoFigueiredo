@@ -54,7 +54,6 @@ export default function Footer() {
           <p>
             © {year} {site.name} · {site.location}
           </p>
-          <Link href="/acessibilidade">Acessibilidade</Link>
         </div>
       </div>
     </footer>

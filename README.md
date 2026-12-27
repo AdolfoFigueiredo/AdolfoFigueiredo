@@ -13,7 +13,7 @@ editorial, paleta neutra, foco em leitura longa.
 - **Site:** [adolfofigueiredo.me](https://adolfofigueiredo.me)
 - **GitHub:** [@AdolfoFigueiredo](https://github.com/AdolfoFigueiredo)
 - **LinkedIn:** [in/adolfofigueiredo28](https://www.linkedin.com/in/adolfofigueiredo28/)
-- **Email:** adolfo.figueiredo28@outlook.com
+- **Email:** adolfo.figueiredo@outlook.com
 
 > O handle no GitHub é `@AdolfoFigueiredo`; o nome civil é Adolfo Figueiredo.
 

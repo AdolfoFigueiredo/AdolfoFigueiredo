@@ -11,7 +11,7 @@ export const site = {
   heroIntro:
     "Sou Adolfo, developer backend em Luanda. Trabalho na fronteira entre o modelo de dados e o sistema que o serve — da regra de negócio ao deploy.",
   location: "Luanda, Angola",
-  email: "adolfo.figueiredo28@outlook.com",
+  email: "adolfo.figueiredo@outlook.com",
   github: "https://github.com/AdolfoFigueiredo",
   linkedin: "https://www.linkedin.com/in/adolfofigueiredo28/",
   url: "https://adolfofigueiredo.me",

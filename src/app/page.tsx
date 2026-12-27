@@ -8,6 +8,7 @@ import {
   type MoreWork,
 } from "@content/projects";
 import { howIWork } from "@content/skills";
+import { timeline } from "@content/timeline";
 import { getAllPosts, formatDate } from "@/lib/blog";
 import SectionHead from "@/components/SectionHead";
 import ProjectIcon from "@/components/ProjectIcon";
@@ -92,6 +93,46 @@ export default async function Home() {
               </div>
             ))}
           </dl>
+        </div>
+      </section>
+
+      <section className="section" id="timeline">
+        <div className="container">
+          <SectionHead title="Timeline" href="/experiencia" label="Ver percurso" />
+          <ol className="timeline">
+            {timeline.map((entry, index) => (
+              <li
+                key={entry.id}
+                className={`timeline-item reveal${index === 0 ? " timeline-item--latest" : ""}`}
+                style={{ "--delay": `${index * 90}ms` } as CSSProperties}
+              >
+                <span className="timeline-item__dot" aria-hidden="true" />
+                <article className="timeline-card">
+                  <span className="timeline-card__num" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <header className="timeline-card__head">
+                    <div className="timeline-card__meta">
+                      <span className="timeline-card__kind">
+                        {entry.kind === "work" ? "Trabalho" : "Formação"}
+                      </span>
+                      <time className="timeline-card__date">{entry.period}</time>
+                    </div>
+                    <h3 className="timeline-card__title">{entry.title}</h3>
+                    <p className="timeline-card__context">{entry.context}</p>
+                  </header>
+                  <p className="timeline-card__summary">{entry.summary}</p>
+                  <div className="badges timeline-card__badges">
+                    {entry.stack.slice(0, 4).map((item) => (
+                      <span key={item} className="badge">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

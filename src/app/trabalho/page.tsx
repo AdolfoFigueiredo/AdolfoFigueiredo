@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { projects, moreWork, type Project } from "@content/projects";
+import { site } from "@content/site";
 import SectionHead from "@/components/SectionHead";
 import ProjectIcon from "@/components/ProjectIcon";
 import SchemaWindow from "@/components/SchemaWindow";
@@ -93,7 +94,7 @@ export default function WorkPage() {
             Gosto de desenhar arquitecturas eEscrever SQL que não precisa de truques para compensar.
           </p>
           <div className="cta__actions" style={{ marginTop: 24 }}>
-            <a className="btn btn--primary" href="mailto:adolfo.figueiredo28@outlook.com">
+            <a className="btn btn--primary" href={`mailto:${site.email}`}>
               Vamos conversar
             </a>
             <Link className="btn" href="/sobre">

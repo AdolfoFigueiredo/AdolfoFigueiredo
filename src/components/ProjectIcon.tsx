@@ -43,6 +43,16 @@ export default function ProjectIcon({ name }: { name: ProjectIconName }) {
     );
   }
 
+  if (name === "ball") {
+    return (
+      <svg {...common}>
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="m12 8.2 3.1 2.2-1.2 3.6h-3.8L8.9 10.4 12 8.2Z" />
+        <path d="m12 8.2-.5-4.7M15.1 10.4l4.5-1.4M13.9 14l2.8 3.9M10.1 14l-2.8 3.9M8.9 10.4 4.4 9" />
+      </svg>
+    );
+  }
+
   return (
     <svg {...common}>
       <path d="M12 6.5C10 5 7.5 4.5 4 4.5v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-13c-3.5 0-6 .5-8 2Z" />

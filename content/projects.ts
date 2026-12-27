@@ -1,5 +1,5 @@
 export type ProjectTint = "sand" | "sage" | "sky" | "blush";
-export type ProjectIcon = "database" | "layers" | "terminal" | "book";
+export type ProjectIcon = "database" | "layers" | "terminal" | "book" | "ball";
 
 export interface Project {
   id: string;
@@ -77,30 +77,30 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "zentury",
-    title: "Zentury",
-    tagline: "API, dados e deploy para uma startup.",
-    category: "Startup",
-    context: "Co-founder & Head of Infrastructure",
+    id: "flyone",
+    title: "FLYONE",
+    tagline: "Site e painel de gestão para uma equipa de Futebol 7.",
+    category: "Desporto",
+    context: "Site & painel de gestão",
     description:
-      "Defini a stack e a arquitectura do produto com backend e dados no centro, e construí o núcleo técnico: API, base de dados e deploy.",
+      "Site público e painel de gestão da equipa FLYONE (Futebol 7): notícias, jogos e resultados, plantel, galeria, pedidos de jogo e confirmação de presenças, com perfis multiuso e geração de publicações para redes sociais.",
     highlights: [
-      "Arquitectura do produto com backend e dados no centro",
-      "API, base de dados e deployment",
-      "Docker, CI/CD e fluxos GitHub",
+      "Site público com notícias, jogos, resultados, plantel e galeria",
+      "Painel de gestão com pedidos de jogo, presenças e perfis multiuso",
+      "Auth, RLS e Storage no Supabase; validação com Zod e Server Actions",
     ],
-    stack: ["TypeScript", "PostgreSQL", "Docker", "GitHub Actions"],
-    link: "https://zenturyc.com",
-    tint: "sky",
-    icon: "terminal",
-    file: "compose.yaml",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "Zod"],
+    link: "https://flyonefc.adolfofigueiredo.me",
+    tint: "blush",
+    icon: "ball",
+    file: "schema.sql",
     snippet: [
-      "services:",
-      "  api:",
-      "    build: .",
-      "    depends_on: [db]",
-      "  db:",
-      "    image: postgres:16",
+      "create table jogos (",
+      "  id       uuid primary key,",
+      "  equipa   text not null,",
+      "  estado   text default 'agendado',",
+      "  kickoff  timestamptz",
+      ");  -- RLS activo",
     ],
   },
 ];
