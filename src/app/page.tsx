@@ -166,10 +166,33 @@ export default async function Home() {
 
       <section className="contact-strip">
         <div className="container">
-          <p className="t-label">Contacto</p>
-          <a className="contact-strip__mail" href={`mailto:${site.email}`}>
-            {site.email} <span aria-hidden="true">↗</span>
-          </a>
+          <div className="contact-cta reveal">
+            <span className="contact-cta__orb" aria-hidden="true" />
+            <p className="contact-cta__eyebrow">
+              <span className="contact-cta__status" aria-hidden="true" />
+              Contacto · disponível para novos projectos
+            </p>
+            <h2 className="contact-cta__title">
+              Tens um problema <em>complexo?</em>
+              <br />
+              Vamos pô-lo a funcionar.
+            </h2>
+            <p className="contact-cta__lead">
+              Backend, dados, arquitectura ou aquele SQL que não deixa de doer — conta-me o
+              desafio e respondo em 24 horas.
+            </p>
+            <div className="contact-cta__actions">
+              <a className="contact-cta__button" href={`mailto:${site.email}`}>
+                <span>Vamos conversar</span>
+                <span className="contact-cta__button-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+              <a className="contact-cta__mail" href={`mailto:${site.email}`}>
+                {site.email}
+              </a>
+            </div>
+          </div>
         </div>
       </section>
     </>
