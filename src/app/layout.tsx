@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Onest, Newsreader, JetBrains_Mono, Ms_Madi } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import RevealProvider from "@/components/RevealProvider";
@@ -141,6 +142,7 @@ export default function RootLayout({
         </main>
         <Footer />
         <RevealProvider />
+        <Analytics />
       </body>
     </html>
   );
